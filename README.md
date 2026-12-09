@@ -46,7 +46,7 @@
 | --- | --- | --- |
 | Python | 3.11 或更高 | 运行自检脚本与 Excel 生成脚本 |
 | openpyxl | 3.1.5 | 读写 .xlsx（生成模板、读回公式串） |
-| formulas | 1.3.4（**可选，可不装**） | 独立公式求值引擎，只用于给 AC3 加一条交叉验证；缺失时该条记 `SKIP`，不影响 `RESULT`（见 2.6） |
+| formulas | **不锁定版本，可不装** | 独立公式求值引擎，只用于给 AC3 多加一条交叉验证；只要环境里 `import formulas` 成功就自动参与，失败/未装则该条记 `SKIP`，不影响 `RESULT`（见 2.6） |
 
 ### 2.2 非依赖（明确不引入）
 
@@ -58,10 +58,12 @@
 ### 2.3 安装
 
 ```bash
-python -m pip install "openpyxl==3.1.5"
+python -m pip install -r requirements.txt     # 只有 openpyxl==3.1.5
 
 # 可选：安装独立公式求值引擎做交叉验证。不装也能跑，自带求值器足以完成 AC3 校验
-python -m pip install "formulas==1.3.4"
+# 可选：想多一条交叉验证就自行安装任意可用版本的 formulas（本仓库不锁定版本）
+# python -m pip install formulas
+# 不装也完全不影响任何 AC：必过路径只用 openpyxl
 ```
 
 ### 2.4 运行

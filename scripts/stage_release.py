@@ -16,6 +16,7 @@ import sys
 
 WHITELIST_FILES = [
     'README.md',
+    'requirements.txt',
     'docs/phase2-plan-outline.md',
     'templates/direction-scorecard-template.md',
     'templates/phase2-direction-scoring-template.xlsx',

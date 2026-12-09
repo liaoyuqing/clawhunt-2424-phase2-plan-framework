@@ -6,13 +6,13 @@ CHECK 交付物存在: 打分表 Excel 模板（含加权公式）              
 CHECK 交付物存在: 打分口径说明                                        PASS | templates/scoring-rubric.md (6740 字节, 门槛 2000)
 CHECK 交付物存在: 虚构方向评估卡填写示例                                   PASS | examples/direction-scorecard-example.md (15870 字节, 门槛 4000)
 CHECK 交付物存在: 虚构方向打分表填写示例                                   PASS | examples/phase2-direction-scoring-example.xlsx (11414 字节, 门槛 5000)
-CHECK 交付物存在: README（依赖/运行/逐条测试）                            PASS | README.md (14878 字节, 门槛 4000)
+CHECK 交付物存在: README（依赖/运行/逐条测试）                            PASS | README.md (15145 字节, 门槛 4000)
 CHECK 交付物存在: 自检脚本                                          PASS | scripts/check_plan_framework.py (15525 字节, 门槛 4000)
 CHECK 交付物存在: AC3 公式取证脚本                                    PASS | scripts/check_excel_formula.py (4797 字节, 门槛 2000)
 CHECK 交付物存在: 交付物复核脚本                                       PASS | scripts/check_deliverables.py (7603 字节, 门槛 2000)
 CHECK 交付物存在: 口径事实源                                         PASS | scripts/scoring_data.py (4205 字节, 门槛 2000)
 CHECK 交付物存在: 自带公式求值器                                       PASS | scripts/xlsx_formula_eval.py (15231 字节, 门槛 4000)
-CHECK 交付物存在: 发布目录生成脚本                                      PASS | scripts/stage_release.py (3232 字节, 门槛 1500)
+CHECK 交付物存在: 发布目录生成脚本                                      PASS | scripts/stage_release.py (3476 字节, 门槛 1500)
 CHECK 交付物存在: AC 状态机读日志生成脚本                                 PASS | scripts/write_ac_states.py (5982 字节, 门槛 1500)
 INFO   第二部分：交付物内容与本单范围承诺
 CHECK 四个技术方向在规划目录中都有对应小节: 资源图谱完整版                          PASS | docs/phase2-plan-outline.md
