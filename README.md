@@ -46,7 +46,7 @@
 | --- | --- | --- |
 | Python | 3.11 或更高 | 运行自检脚本与 Excel 生成脚本 |
 | openpyxl | 3.1.5 | 读写 .xlsx（生成模板、读回公式串） |
-| formulas | 1.3.4（可选） | 独立公式求值引擎，用于交叉验证 Excel 公式结果 |
+| formulas | 1.3.4（**可选，可不装**） | 独立公式求值引擎，只用于给 AC3 加一条交叉验证；缺失时该条记 `SKIP`，不影响 `RESULT`（见 2.6） |
 
 ### 2.2 非依赖（明确不引入）
 
@@ -92,7 +92,37 @@ CHECK [HYGIENE] 交付文件无密钥形态字符串                            
 RESULT: PASS
 ```
 
-### 2.6 mock、外部账号与权限说明
+### 2.6 可选依赖缺失时的行为（可复现性）
+
+`formulas` **不是运行依赖**，只是给 AC3 多加一条独立交叉验证。是否必需，看两点即可：
+
+1. `scripts/xlsx_formula_eval.py` 只 import `openpyxl`，是本仓库自带的求值器，AC3 的必过证据由它 + 手算复核提供；
+2. `scripts/check_plan_framework.py` 用 `try: import formulas / except Exception` 包裹取用，取不到时把该条 CHECK 记为 `SKIP`（不计失败、不影响 `RESULT`）。
+
+实测（新建干净 venv，只装 `openpyxl==3.1.5`；`python -c "import formulas"` 报 `ModuleNotFoundError: No module named 'formulas'`）：
+
+```text
+$ python scripts/check_plan_framework.py
+CHECK [AC3] 路径1 formulas 引擎交叉验证（可选依赖）                      SKIP | formulas 不可用: No module named 'formulas'
+INFO   CHECK 总数 86，通过 85，失败 0
+RESULT: PASS
+EXIT=0
+
+$ python scripts/check_excel_formula.py
+[path-1 formulas engine] SKIPPED | No module named 'formulas'
+[verdict] 求值路径 2 条，与手算期望值 3.25 逐位比对 | 一致=True
+RESULT: PASS
+EXIT=0
+
+$ python scripts/check_deliverables.py
+INFO   CHECK 总数 27，通过 27，失败 0
+RESULT: PASS
+EXIT=0
+```
+
+完整输出见 `evidence/optional-dep-offline.log`。装了 `formulas` 时是 89 条 CHECK 全 PASS、三条求值路径一致（见 `evidence/framework-check.log`、`evidence/excel-formula-check.log`）。**两种环境都 `RESULT: PASS`**，复现不依赖任何未声明的第三方包。
+
+### 2.7 mock、外部账号与权限说明
 
 - 本单**没有外部依赖**：不连数据库、不连 Redis、不连任何第三方服务、不需要外部账号。
 - 唯一的后续对接点是**文档层面**的：评估卡里列出的表名与接口名是设计稿命名，

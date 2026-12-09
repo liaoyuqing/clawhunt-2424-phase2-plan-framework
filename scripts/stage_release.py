@@ -11,6 +11,7 @@
 import argparse
 import os
 import shutil
+import stat
 import sys
 
 WHITELIST_FILES = [
@@ -36,6 +37,12 @@ WHITELIST_DIRS = [
 ]
 
 SKIP_DIR_NAMES = {'__pycache__', '.pytest_cache', '.mypy_cache'}
+
+
+def _force_remove(func, path, _exc_info):
+    # git 在 Windows 上把对象文件置为只读，直接 rmtree 会 PermissionError。
+    os.chmod(path, stat.S_IWRITE)
+    func(path)
 
 
 def copy_file(src, dst):
@@ -69,7 +76,7 @@ def main():
     out = os.path.join(root, args.out)
 
     if os.path.isdir(out):
-        shutil.rmtree(out)
+        shutil.rmtree(out, onerror=_force_remove)
     os.makedirs(out, exist_ok=True)
 
     total_bytes = 0

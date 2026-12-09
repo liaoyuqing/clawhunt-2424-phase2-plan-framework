@@ -1,0 +1,154 @@
+# 可选依赖缺失时的可复现性验证（干净 venv，未安装 formulas）
+# 环境：新建 venv 后仅 pip install openpyxl==3.1.5；python -c "import formulas" -> ModuleNotFoundError: No module named 'formulas'
+# 目的：证明三个自检脚本在缺少可选依赖 formulas 时仍全部 PASS（退出码 0）。
+
+$ python scripts/check_plan_framework.py
+INFO   工程根目录: . (脚本所在仓库根)
+INFO   开始自检 AC1 / AC2 / AC3
+CHECK [AC1] 规划总文档目录文件存在                                    PASS | docs\phase2-plan-outline.md
+CHECK [AC1] 编号章节数 >= 8                                     PASS | 实际 9 章（1,2,3,4,5,6,7,8,9）
+CHECK [AC1] 每章写明产出来源                                       PASS | 缺失章节: 无
+CHECK [AC1] 每章写明篇幅建议                                       PASS | 缺失章节: 无
+CHECK [AC1] 覆盖需求点名的 8 个章节主题                                PASS | 缺失主题: 无
+CHECK [AC2] 文件存在 templates\direction-scorecard-template.md PASS | templates\direction-scorecard-template.md
+CHECK [AC2] 栏目 1 要解决的业务问题 存在                               PASS | 模板正文 138 字符
+CHECK [AC2] 栏目 2 目标用户角色 存在                                 PASS | 模板正文 136 字符
+CHECK [AC2] 栏目 3 方案选项 存在                                   PASS | 模板正文 238 字符
+CHECK [AC2] 栏目 4 推荐方案与理由 存在                                PASS | 模板正文 184 字符
+CHECK [AC2] 栏目 5 对一期系统的改动面 存在                              PASS | 模板正文 387 字符
+CHECK [AC2] 栏目 6 工作量估算 存在                                  PASS | 模板正文 284 字符
+CHECK [AC2] 栏目 7 主要风险与缓解 存在                                PASS | 模板正文 266 字符
+CHECK [AC2] 栏目 8 外部依赖 存在                                   PASS | 模板正文 428 字符
+CHECK [AC2] 栏目 9 上线前置条件 存在                                 PASS | 模板正文 226 字符
+CHECK [AC2] Scoring 行 4 维度名为 价值                            PASS | 实际 价值
+CHECK [AC2] 维度 价值 的 1 分锚点在 Excel 中                         PASS | 实际 仅优化体验细节，不解决明确的业务问题，不带来可度量指标变化。
+CHECK [AC2] 维度 价值 的 3 分锚点在 Excel 中                         PASS | 实际 解决一个明确的业务问题，对单一客群或单一环节有可度量改善。
+CHECK [AC2] 维度 价值 的 5 分锚点在 Excel 中                         PASS | 实际 直接支撑平台核心定位（产业资源连接），有明确业务指标可验证，并能带动多个客群。
+CHECK [AC2] Scoring 行 5 维度名为 紧迫度                           PASS | 实际 紧迫度
+CHECK [AC2] 维度 紧迫度 的 1 分锚点在 Excel 中                        PASS | 实际 无时间压力，业务侧无明确诉求，可无限期延后。
+CHECK [AC2] 维度 紧迫度 的 3 分锚点在 Excel 中                        PASS | 实际 有阶段性诉求（季度目标或合同承诺），延后需要额外沟通与解释。
+CHECK [AC2] 维度 紧迫度 的 5 分锚点在 Excel 中                        PASS | 实际 存在硬性时间约束（合规期限、对外承诺上线日），延后即造成实质损失或违约风险。
+CHECK [AC2] Scoring 行 6 维度名为 技术风险                          PASS | 实际 技术风险
+CHECK [AC2] 维度 技术风险 的 1 分锚点在 Excel 中                       PASS | 实际 依赖一期未验证的关键技术或缺少必要数据基础，方案本身不成立的风险高。
+CHECK [AC2] 维度 技术风险 的 3 分锚点在 Excel 中                       PASS | 实际 技术路径清晰，剩余 1 到 2 个不确定点可在二期内用预研工单验证。
+CHECK [AC2] 维度 技术风险 的 5 分锚点在 Excel 中                       PASS | 实际 技术路径成熟，一期已有同类实现可复用，剩余问题主要是工程量。
+CHECK [AC2] Scoring 行 7 维度名为 实施成本                          PASS | 实际 实施成本
+CHECK [AC2] 维度 实施成本 的 1 分锚点在 Excel 中                       PASS | 实际 预计投入超过 60 人天，且必须改动一期核心链路或数据模型。
+CHECK [AC2] 维度 实施成本 的 3 分锚点在 Excel 中                       PASS | 实际 预计投入 20 到 60 人天，新增若干业务表与接口但不改动核心链路。
+CHECK [AC2] 维度 实施成本 的 5 分锚点在 Excel 中                       PASS | 实际 预计投入不超过 20 人天，以配置调整与既有接口复用为主。
+CHECK [AC2] Scoring 行 8 维度名为 合规风险                          PASS | 实际 合规风险
+CHECK [AC2] 维度 合规风险 的 1 分锚点在 Excel 中                       PASS | 实际 涉及个人信息出境或境外第三方 SDK，合规结论不明确，必须先做法务前置评审。
+CHECK [AC2] 维度 合规风险 的 3 分锚点在 Excel 中                       PASS | 实际 处理敏感数据但数据不出境，需要完成内部安全评审并与等保要求对齐。
+CHECK [AC2] 维度 合规风险 的 5 分锚点在 Excel 中                       PASS | 实际 仅处理既有授权范围内的数据，不涉及个人信息出境，也不新增外部数据通道。
+CHECK [AC2] 维度 价值 的 1 分锚点在口径文档中                            PASS | scoring-rubric.md
+CHECK [AC2] 维度 价值 的 3 分锚点在口径文档中                            PASS | scoring-rubric.md
+CHECK [AC2] 维度 价值 的 5 分锚点在口径文档中                            PASS | scoring-rubric.md
+CHECK [AC2] 维度 紧迫度 的 1 分锚点在口径文档中                           PASS | scoring-rubric.md
+CHECK [AC2] 维度 紧迫度 的 3 分锚点在口径文档中                           PASS | scoring-rubric.md
+CHECK [AC2] 维度 紧迫度 的 5 分锚点在口径文档中                           PASS | scoring-rubric.md
+CHECK [AC2] 维度 技术风险 的 1 分锚点在口径文档中                          PASS | scoring-rubric.md
+CHECK [AC2] 维度 技术风险 的 3 分锚点在口径文档中                          PASS | scoring-rubric.md
+CHECK [AC2] 维度 技术风险 的 5 分锚点在口径文档中                          PASS | scoring-rubric.md
+CHECK [AC2] 维度 实施成本 的 1 分锚点在口径文档中                          PASS | scoring-rubric.md
+CHECK [AC2] 维度 实施成本 的 3 分锚点在口径文档中                          PASS | scoring-rubric.md
+CHECK [AC2] 维度 实施成本 的 5 分锚点在口径文档中                          PASS | scoring-rubric.md
+CHECK [AC2] 维度 合规风险 的 1 分锚点在口径文档中                          PASS | scoring-rubric.md
+CHECK [AC2] 维度 合规风险 的 3 分锚点在口径文档中                          PASS | scoring-rubric.md
+CHECK [AC2] 维度 合规风险 的 5 分锚点在口径文档中                          PASS | scoring-rubric.md
+CHECK [AC3] 模板表 G4 是逐维加权公式                                 PASS | '=F4*$B4'
+CHECK [AC3] 模板表 G5 是逐维加权公式                                 PASS | '=F5*$B5'
+CHECK [AC3] 模板表 G6 是逐维加权公式                                 PASS | '=F6*$B6'
+CHECK [AC3] 模板表 G7 是逐维加权公式                                 PASS | '=F7*$B7'
+CHECK [AC3] 模板表 G8 是逐维加权公式                                 PASS | '=F8*$B8'
+CHECK [AC3] 模板表 B9 是权重合计公式                                 PASS | '=SUM(B4:B8)'
+CHECK [AC3] 模板表 G10 是 SUMPRODUCT 公式串（非硬编码）                 PASS | '=ROUND(SUMPRODUCT($B$4:$B$8,F4:F8),2)'
+CHECK [AC3] 模板表 G13 是核对公式                                  PASS | '=IF(ROUND(G10,2)=ROUND(G12,2),"一致","不一致")'
+CHECK [AC3] 示例表 G4 是逐维加权公式                                 PASS | '=F4*$B4'
+CHECK [AC3] 示例表 G5 是逐维加权公式                                 PASS | '=F5*$B5'
+CHECK [AC3] 示例表 G6 是逐维加权公式                                 PASS | '=F6*$B6'
+CHECK [AC3] 示例表 G7 是逐维加权公式                                 PASS | '=F7*$B7'
+CHECK [AC3] 示例表 G8 是逐维加权公式                                 PASS | '=F8*$B8'
+CHECK [AC3] 示例表 B9 是权重合计公式                                 PASS | '=SUM(B4:B8)'
+CHECK [AC3] 示例表 G10 是 SUMPRODUCT 公式串（非硬编码）                 PASS | '=ROUND(SUMPRODUCT($B$4:$B$8,F4:F8),2)'
+CHECK [AC3] 示例表 G13 是核对公式                                  PASS | '=IF(ROUND(G10,2)=ROUND(G12,2),"一致","不一致")'
+CHECK [AC3] 文件存在 examples\direction-scorecard-example.md   PASS | examples\direction-scorecard-example.md
+CHECK [AC3] 栏目 1 要解决的业务问题 存在                               PASS | 正文 210 字符
+CHECK [AC3] 栏目 2 目标用户角色 存在                                 PASS | 正文 313 字符
+CHECK [AC3] 栏目 3 方案选项 存在                                   PASS | 正文 668 字符
+CHECK [AC3] 栏目 4 推荐方案与理由 存在                                PASS | 正文 541 字符
+CHECK [AC3] 栏目 5 对一期系统的改动面 存在                              PASS | 正文 1612 字符
+CHECK [AC3] 栏目 6 工作量估算 存在                                  PASS | 正文 545 字符
+CHECK [AC3] 栏目 7 主要风险与缓解 存在                                PASS | 正文 702 字符
+CHECK [AC3] 栏目 8 外部依赖 存在                                   PASS | 正文 718 字符
+CHECK [AC3] 栏目 9 上线前置条件 存在                                 PASS | 正文 523 字符
+CHECK [AC3] 示例表 F4:F8 已填 1-5 整数得分                          PASS | [4, 3, 3, 2, 4]
+CHECK [AC3] 默认权重合计为 1.00                                   PASS | 合计 1.0
+CHECK [AC3] 示例表 G12 填写了手算期望总分                              PASS | 3.25
+CHECK [AC3] 手算加权总分与 G12 期望值一致                              PASS | 手算 3.25 / G12 3.25
+CHECK [AC3] G10 读回为公式串（data_only=False）                    PASS | '=ROUND(SUMPRODUCT($B$4:$B$8,F4:F8),2)'
+CHECK [AC3] 路径2 自带求值器结果 = 期望总分                             PASS | 求值 3.25 / 期望 3.25
+CHECK [AC3] 路径1 formulas 引擎交叉验证（可选依赖）                      SKIP | formulas 不可用: No module named 'formulas'
+CHECK [AC3] G13 自带求值器结果为「一致」                               PASS | '一致'
+CHECK [AC3] 百分制换算正确                                        PASS | 65.0
+INFO   示例方向 会员积分商城（虚构示例方向） 的 5 维得分 [4, 3, 3, 2, 4]
+INFO   加权总分公式 =ROUND(SUMPRODUCT($B$4:$B$8,F4:F8),2)
+CHECK [HYGIENE] 交付文件无密钥形态字符串                                   PASS | 命中: 无
+INFO   CHECK 总数 86，通过 85，失败 0
+RESULT: PASS
+EXIT=0
+
+$ python scripts/check_excel_formula.py
+[file] examples\phase2-direction-scoring-example.xlsx
+[read-back] Scoring!G10 (data_only=False) = '=ROUND(SUMPRODUCT($B$4:$B$8,F4:F8),2)'
+[read-back] Scoring!B9 (data_only=False) = '=SUM(B4:B8)'
+[read-back] Scoring!G11 (data_only=False) = '=ROUND(G10/5*100,1)'
+[read-back] Scoring!G13 (data_only=False) = '=IF(ROUND(G10,2)=ROUND(G12,2),"一致","不一致")'
+[read-back] Scoring!G12 (data_only=False) = 3.25
+[read-back] G10 是公式串而非硬编码数值 | True
+[input] 得分 F4:F8 = [4, 3, 3, 2, 4]
+[input] 权重 B4:B8 = [0.3, 0.2, 0.15, 0.2, 0.15]
+[path-1 formulas engine] SKIPPED | No module named 'formulas'
+[path-2 repo evaluator ] Scoring!G10 = 3.25
+[path-2 repo evaluator ] Scoring!G13 = 一致
+[manual recompute] 4*0.3 + 3*0.2 + 3*0.15 + 2*0.2 + 4*0.15 = 3.25
+[manual recompute] percent = 3.25 / 5 * 100 = 65.0
+[verdict] 求值路径 2 条，与手算期望值 3.25 逐位比对 | 一致=True
+[verdict] values = [3.25, 3.25]
+RESULT: PASS
+EXIT=0
+
+$ python scripts/check_deliverables.py
+INFO   复核根目录: . (脚本所在仓库根)
+INFO   第一部分：交付物清单（文件名与最小体量）
+CHECK 交付物存在: 规划文档框架 Markdown                               PASS | docs/phase2-plan-outline.md (12932 字节, 门槛 6000)
+CHECK 交付物存在: 方向评估卡模板                                       PASS | templates/direction-scorecard-template.md (7785 字节, 门槛 4000)
+CHECK 交付物存在: 打分表 Excel 模板（含加权公式）                           PASS | templates/phase2-direction-scoring-template.xlsx (11361 字节, 门槛 5000)
+CHECK 交付物存在: 打分口径说明                                        PASS | templates/scoring-rubric.md (6740 字节, 门槛 2000)
+CHECK 交付物存在: 虚构方向评估卡填写示例                                   PASS | examples/direction-scorecard-example.md (15870 字节, 门槛 4000)
+CHECK 交付物存在: 虚构方向打分表填写示例                                   PASS | examples/phase2-direction-scoring-example.xlsx (11414 字节, 门槛 5000)
+CHECK 交付物存在: README（依赖/运行/逐条测试）                            PASS | README.md (13286 字节, 门槛 4000)
+CHECK 交付物存在: 自检脚本                                          PASS | scripts/check_plan_framework.py (15525 字节, 门槛 4000)
+CHECK 交付物存在: AC3 公式取证脚本                                    PASS | scripts/check_excel_formula.py (4797 字节, 门槛 2000)
+CHECK 交付物存在: 交付物复核脚本                                       PASS | scripts/check_deliverables.py (7603 字节, 门槛 2000)
+CHECK 交付物存在: 口径事实源                                         PASS | scripts/scoring_data.py (4205 字节, 门槛 2000)
+CHECK 交付物存在: 自带公式求值器                                       PASS | scripts/xlsx_formula_eval.py (15231 字节, 门槛 4000)
+CHECK 交付物存在: 发布目录生成脚本                                      PASS | scripts/stage_release.py (3232 字节, 门槛 1500)
+CHECK 交付物存在: AC 状态机读日志生成脚本                                 PASS | scripts/write_ac_states.py (5982 字节, 门槛 1500)
+INFO   第二部分：交付物内容与本单范围承诺
+CHECK 四个技术方向在规划目录中都有对应小节: 资源图谱完整版                          PASS | docs/phase2-plan-outline.md
+CHECK 四个技术方向在规划目录中都有对应小节: Agent 运行时                        PASS | docs/phase2-plan-outline.md
+CHECK 四个技术方向在规划目录中都有对应小节: 企业微信接入                           PASS | docs/phase2-plan-outline.md
+CHECK 四个技术方向在规划目录中都有对应小节: 开放平台                             PASS | docs/phase2-plan-outline.md
+CHECK 评估卡模板声明四个方向共用同一张卡                                    PASS | templates/direction-scorecard-template.md
+CHECK 示例评估卡使用虚构方向 会员积分商城                                   PASS | examples/direction-scorecard-example.md
+CHECK 示例评估卡显式标注为虚构示例                                       PASS | 首段声明
+CHECK 打分表模板含三个工作表                                          PASS | ['Scoring', 'Notes', 'Directions']
+CHECK 打分表模板 Scoring!G10 是 SUMPRODUCT 公式                    PASS | '=ROUND(SUMPRODUCT($B$4:$B$8,F4:F8),2)'
+CHECK 打分表模板默认权重合计为 1.00                                    PASS | [0.3, 0.2, 0.15, 0.2, 0.15]
+CHECK 示例打分表得分已填（F4:F8 均为 1-5 整数）                           PASS | [4, 3, 3, 2, 4]
+CHECK 示例打分表 G12 手算期望值已填                                    PASS | 3.25
+INFO   第三部分：数据与保密
+CHECK 交付文件不含本机绝对路径                                         PASS | 命中: 无
+INFO   CHECK 总数 27，通过 27，失败 0
+RESULT: PASS
+EXIT=0

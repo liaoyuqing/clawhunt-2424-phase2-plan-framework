@@ -106,7 +106,8 @@ def main():
     lines.append('AC3 | 示例评估卡 9 栏填写完整 | 9 栏均非空 | 9/9 栏填写 | evidence/framework-check.log')
     lines.append('AC3 | 示例打分表 G10 单元格内容 | 公式串（SUMPRODUCT） | %s | evidence/excel-formula-check.log' % g10_raw)
     lines.append('AC3 | 加权总分（自带求值器求值） | 3.25 | %s | evidence/excel-formula-check.log' % own_g10)
-    lines.append('AC3 | 加权总分（formulas 引擎求值） | 3.25 | %s | evidence/excel-formula-check.log' % engine_g10)
+    engine_cell = ('%s' % engine_g10) if engine_g10 is not None else 'SKIP（未安装可选依赖 formulas）'
+    lines.append('AC3 | 加权总分（formulas 引擎求值，可选） | 3.25 | %s | evidence/excel-formula-check.log' % engine_cell)
     lines.append('AC3 | 加权总分（手算复核） | 3.25 | %s | evidence/excel-formula-check.log' % weighted_total(scores))
     lines.append('AC3 | 示例表 G12 手算期望总分 | 3.25 | %s | examples/phase2-direction-scoring-example.xlsx' % g12)
     lines.append('AC3 | G13 公式核对结果 | 一致 | %s | evidence/excel-formula-check.log' % own_g13)

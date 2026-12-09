@@ -9,7 +9,7 @@ AC2 | 5 维度 x 1/3/5 分锚点描述齐全 | 15 | 15 | templates/scoring-rubri
 AC3 | 示例评估卡 9 栏填写完整 | 9 栏均非空 | 9/9 栏填写 | evidence/framework-check.log
 AC3 | 示例打分表 G10 单元格内容 | 公式串（SUMPRODUCT） | =ROUND(SUMPRODUCT($B$4:$B$8,F4:F8),2) | evidence/excel-formula-check.log
 AC3 | 加权总分（自带求值器求值） | 3.25 | 3.25 | evidence/excel-formula-check.log
-AC3 | 加权总分（formulas 引擎求值） | 3.25 | 3.25 | evidence/excel-formula-check.log
+AC3 | 加权总分（formulas 引擎求值，可选） | 3.25 | 3.25 | evidence/excel-formula-check.log
 AC3 | 加权总分（手算复核） | 3.25 | 3.25 | evidence/excel-formula-check.log
 AC3 | 示例表 G12 手算期望总分 | 3.25 | 3.25 | examples/phase2-direction-scoring-example.xlsx
 AC3 | G13 公式核对结果 | 一致 | 一致 | evidence/excel-formula-check.log

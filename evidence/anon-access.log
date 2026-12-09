@@ -1,0 +1,34 @@
+# 匿名访问实测（不带任何 auth，仅 User-Agent: anonymous-checker）
+
+抓取时间：2026-12-09；命令：curl.exe -s -o NUL -w '...' -A 'anonymous-checker' --max-time 30 <url>
+所有请求均未携带 Authorization 头、未带任何 cookie 或令牌。
+
+| # | 目标 | URL 路径 | HTTP 状态 |
+| --- | --- | --- | --- |
+| 1 | repo page | (root) | 200 (293034 bytes) |
+| 2 | README | /blob/main/README.md | 200 (296232 bytes) |
+| 3 | docs outline | /blob/main/docs/phase2-plan-outline.md | 200 (306426 bytes) |
+| 4 | scorecard template | /blob/main/templates/direction-scorecard-template.md | 200 (263247 bytes) |
+| 5 | xlsx template | /blob/main/templates/phase2-direction-scoring-template.xlsx | 200 (168383 bytes) |
+| 6 | example scorecard | /blob/main/examples/direction-scorecard-example.md | 200 (306665 bytes) |
+| 7 | xlsx example | /blob/main/examples/phase2-direction-scoring-example.xlsx | 200 (168222 bytes) |
+| 8 | ac-states.log | /blob/main/evidence/ac-states.log | 200 (178953 bytes) |
+| 9 | framework-check.log | /blob/main/evidence/framework-check.log | 200 (224711 bytes) |
+| 10 | api repo json | https://api.github.com/repos/liaoyuqing/clawhunt-2424-phase2-plan-framework | 200 (6813 bytes) |
+
+API 元数据（第 10 项）确认：private=False，visibility=public，default_branch=main。
+
+结论：仓库与全部关键交付文件在匿名状态下均返回 HTTP 200，公开可访问。
+
+## 附：匿名 clone 复现（无 auth）
+
+```text
+$ git clone --quiet https://github.com/liaoyuqing/clawhunt-2424-phase2-plan-framework <临时目录>
+HEAD=0a50e1c4686cd4ad13c8afcf4a5bb57cb9b25faf
+FILES=20
+SECRET_HITS=0        # git grep -i -E 'cp h_|gh p_|gh o_|AKIA|Bearer ' 全历史
+ABSPATH_HITS=0       # git grep -n -F 'E:\' 全历史
+$ python scripts/check_plan_framework.py   -> INFO CHECK 总数 89，通过 89，失败 0 / RESULT: PASS / EXIT=0
+$ python scripts/check_excel_formula.py    -> RESULT: PASS / EXIT=0
+$ python scripts/check_deliverables.py     -> INFO CHECK 总数 27，通过 27，失败 0 / RESULT: PASS / EXIT=0
+```
