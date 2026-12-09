@@ -1,0 +1,16 @@
+AC | 状态项 | 期望值 | 实测值 | 证据文件
+AC1 | 规划总文档编号章节数 | >= 8 | 9 | evidence/framework-check.log
+AC1 | 每章写明产出来源 | 全部章节均写明 | 9/9 章写明 | evidence/framework-check.log
+AC1 | 每章写明篇幅建议 | 全部章节均写明 | 9/9 章写明 | evidence/framework-check.log
+AC1 | 覆盖需求点名的 8 个章节主题 | 8 个主题齐全 | 8/8 主题命中 | docs/phase2-plan-outline.md
+AC2 | 评估卡模板栏目数 | 9 | 9 | evidence/framework-check.log
+AC2 | 打分表维度数 | 5 | 5 | templates/phase2-direction-scoring-template.xlsx
+AC2 | 5 维度 x 1/3/5 分锚点描述齐全 | 15 | 15 | templates/scoring-rubric.md
+AC3 | 示例评估卡 9 栏填写完整 | 9 栏均非空 | 9/9 栏填写 | evidence/framework-check.log
+AC3 | 示例打分表 G10 单元格内容 | 公式串（SUMPRODUCT） | =ROUND(SUMPRODUCT($B$4:$B$8,F4:F8),2) | evidence/excel-formula-check.log
+AC3 | 加权总分（自带求值器求值） | 3.25 | 3.25 | evidence/excel-formula-check.log
+AC3 | 加权总分（formulas 引擎求值） | 3.25 | 3.25 | evidence/excel-formula-check.log
+AC3 | 加权总分（手算复核） | 3.25 | 3.25 | evidence/excel-formula-check.log
+AC3 | 示例表 G12 手算期望总分 | 3.25 | 3.25 | examples/phase2-direction-scoring-example.xlsx
+AC3 | G13 公式核对结果 | 一致 | 一致 | evidence/excel-formula-check.log
+AC3 | 百分制换算 | 65.0 | 65.0 | evidence/excel-formula-check.log

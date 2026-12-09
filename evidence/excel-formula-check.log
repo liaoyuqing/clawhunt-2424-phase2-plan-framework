@@ -1,0 +1,18 @@
+[file] examples\phase2-direction-scoring-example.xlsx
+[read-back] Scoring!G10 (data_only=False) = '=ROUND(SUMPRODUCT($B$4:$B$8,F4:F8),2)'
+[read-back] Scoring!B9 (data_only=False) = '=SUM(B4:B8)'
+[read-back] Scoring!G11 (data_only=False) = '=ROUND(G10/5*100,1)'
+[read-back] Scoring!G13 (data_only=False) = '=IF(ROUND(G10,2)=ROUND(G12,2),"一致","不一致")'
+[read-back] Scoring!G12 (data_only=False) = 3.25
+[read-back] G10 是公式串而非硬编码数值 | True
+[input] 得分 F4:F8 = [4, 3, 3, 2, 4]
+[input] 权重 B4:B8 = [0.3, 0.2, 0.15, 0.2, 0.15]
+[path-2 repo evaluator ] Scoring!G10 = 3.25
+[path-2 repo evaluator ] Scoring!G13 = 一致
+[path-1 formulas engine] Scoring!G10 = 3.25
+[path-1 formulas engine] Scoring!G13 = 一致
+[manual recompute] 4*0.3 + 3*0.2 + 3*0.15 + 2*0.2 + 4*0.15 = 3.25
+[manual recompute] percent = 3.25 / 5 * 100 = 65.0
+[verdict] 求值路径 3 条，与手算期望值 3.25 逐位比对 | 一致=True
+[verdict] values = [3.25, 3.25, 3.25]
+RESULT: PASS

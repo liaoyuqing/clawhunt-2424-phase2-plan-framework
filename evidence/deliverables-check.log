@@ -1,0 +1,33 @@
+INFO   复核根目录: . (脚本所在仓库根)
+INFO   第一部分：交付物清单（文件名与最小体量）
+CHECK 交付物存在: 规划文档框架 Markdown                               PASS | docs/phase2-plan-outline.md (12932 字节, 门槛 6000)
+CHECK 交付物存在: 方向评估卡模板                                       PASS | templates/direction-scorecard-template.md (7785 字节, 门槛 4000)
+CHECK 交付物存在: 打分表 Excel 模板（含加权公式）                           PASS | templates/phase2-direction-scoring-template.xlsx (11361 字节, 门槛 5000)
+CHECK 交付物存在: 打分口径说明                                        PASS | templates/scoring-rubric.md (6740 字节, 门槛 2000)
+CHECK 交付物存在: 虚构方向评估卡填写示例                                   PASS | examples/direction-scorecard-example.md (15870 字节, 门槛 4000)
+CHECK 交付物存在: 虚构方向打分表填写示例                                   PASS | examples/phase2-direction-scoring-example.xlsx (11414 字节, 门槛 5000)
+CHECK 交付物存在: README（依赖/运行/逐条测试）                            PASS | README.md (13286 字节, 门槛 4000)
+CHECK 交付物存在: 自检脚本                                          PASS | scripts/check_plan_framework.py (14866 字节, 门槛 4000)
+CHECK 交付物存在: AC3 公式取证脚本                                    PASS | scripts/check_excel_formula.py (4797 字节, 门槛 2000)
+CHECK 交付物存在: 交付物复核脚本                                       PASS | scripts/check_deliverables.py (7603 字节, 门槛 2000)
+CHECK 交付物存在: 口径事实源                                         PASS | scripts/scoring_data.py (4205 字节, 门槛 2000)
+CHECK 交付物存在: 自带公式求值器                                       PASS | scripts/xlsx_formula_eval.py (15231 字节, 门槛 4000)
+CHECK 交付物存在: 发布目录生成脚本                                      PASS | scripts/stage_release.py (3232 字节, 门槛 1500)
+CHECK 交付物存在: AC 状态机读日志生成脚本                                 PASS | scripts/write_ac_states.py (5860 字节, 门槛 1500)
+INFO   第二部分：交付物内容与本单范围承诺
+CHECK 四个技术方向在规划目录中都有对应小节: 资源图谱完整版                          PASS | docs/phase2-plan-outline.md
+CHECK 四个技术方向在规划目录中都有对应小节: Agent 运行时                        PASS | docs/phase2-plan-outline.md
+CHECK 四个技术方向在规划目录中都有对应小节: 企业微信接入                           PASS | docs/phase2-plan-outline.md
+CHECK 四个技术方向在规划目录中都有对应小节: 开放平台                             PASS | docs/phase2-plan-outline.md
+CHECK 评估卡模板声明四个方向共用同一张卡                                    PASS | templates/direction-scorecard-template.md
+CHECK 示例评估卡使用虚构方向 会员积分商城                                   PASS | examples/direction-scorecard-example.md
+CHECK 示例评估卡显式标注为虚构示例                                       PASS | 首段声明
+CHECK 打分表模板含三个工作表                                          PASS | ['Scoring', 'Notes', 'Directions']
+CHECK 打分表模板 Scoring!G10 是 SUMPRODUCT 公式                    PASS | '=ROUND(SUMPRODUCT($B$4:$B$8,F4:F8),2)'
+CHECK 打分表模板默认权重合计为 1.00                                    PASS | [0.3, 0.2, 0.15, 0.2, 0.15]
+CHECK 示例打分表得分已填（F4:F8 均为 1-5 整数）                           PASS | [4, 3, 3, 2, 4]
+CHECK 示例打分表 G12 手算期望值已填                                    PASS | 3.25
+INFO   第三部分：数据与保密
+CHECK 交付文件不含本机绝对路径                                         PASS | 命中: 无
+INFO   CHECK 总数 27，通过 27，失败 0
+RESULT: PASS
